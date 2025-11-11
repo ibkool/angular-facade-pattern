@@ -1,0 +1,23 @@
+<div class="search-bar-container">
+  <div class="search-input-wrapper">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search for a character..."
+      [(ngModel)]="model"
+      (ngModelChange)="onInputChange()"
+    />
+    @if (loading()) {
+      <div class="loading-indicator">
+        <div class="spinner"></div>
+      </div>
+    }
+  </div>
+  
+  @if (error()) {
+    <div class="error-message">
+      {{ error() }}
+    </div>
+  }
+</div>
+

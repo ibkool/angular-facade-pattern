@@ -1,0 +1,18 @@
+<div class="explorer-container">
+  <div class="content-grid">
+    <app-character-list [character]="vm().character"
+                        [selectedCharacter]="vm().selectedCharacter"
+                        [totalCount]="vm().totalCount"
+                        [loading]="vm().loading"
+                        [error]="vm().error"
+                        [hasNext]="vm().hasNext"
+                        [hasPrevious]="vm().hasPrevious"
+                        [currentPage]="vm().page"
+                        (characterSelected)="selectCharacter($event)"
+                        (nextPage)="nextPage()"
+                        (previousPage)="previousPage()"
+                        (searchChange)="searchChange($event)" />
+
+    <app-character-details [selectedCharacter]="vm().selectedCharacter" />
+  </div>
+</div>

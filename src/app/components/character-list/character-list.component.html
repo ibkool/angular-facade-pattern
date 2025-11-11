@@ -1,0 +1,71 @@
+<aside class="character-list">
+  <app-search-bar
+    [loading]="loading()"
+    [error]="error()"
+    (searchChange)="searchChange.emit($event)"
+  />
+
+  <div class="list-header">
+    <h2>Characters</h2>
+    @if (totalCount() > 0) {
+      <span class="count">({{ totalCount() }} found)</span>
+    }
+  </div>
+
+  @if (character().length === 0 && !loading()) {
+    <div class="empty-state">
+      <p>No characters found. Try searching for a name!</p>
+    </div>
+  }
+
+  <ul class="character-list-items">
+    @if (loading()) {
+      @for (skeleton of [1,2,3,4,5]; track skeleton) {
+        <li class="character-item skeleton-item">
+          <div class="skeleton-name"></div>
+          <div class="skeleton-meta">
+            <span class="skeleton-text"></span>
+            <span class="skeleton-separator">•</span>
+            <span class="skeleton-text"></span>
+          </div>
+        </li>
+      }
+    } @else {
+      @for (character of character().slice(0, 5); track character.id) {
+        <li
+          class="character-item"
+          [class.active]="selectedCharacter()?.id === character.id"
+          (click)="onSelectCharacter(character.id.toString())"
+        >
+          <div class="character-name">{{ character.name }}</div>
+          <div class="character-meta">
+            <span>{{ character.birthYear ?? 'N/A' }}</span>
+            <span class="separator">•</span>
+            <span>{{ character.gender }}</span>
+          </div>
+        </li>
+      }
+    }
+  </ul>
+
+  @if (character().length > 0) {
+    <div class="pagination">
+      <button
+        class="pagination-btn"
+        [disabled]="!hasPrevious() || loading()"
+        (click)="onPreviousPage()"
+      >
+        ← Previous
+      </button>
+      <span class="page-info">Page {{ currentPage() }}</span>
+      <button
+        class="pagination-btn"
+        [disabled]="!hasNext() || loading()"
+        (click)="onNextPage()"
+      >
+        Next →
+      </button>
+    </div>
+  }
+</aside>
+

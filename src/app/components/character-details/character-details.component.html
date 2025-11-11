@@ -1,0 +1,67 @@
+<main class="details-panel">
+  @if (selectedCharacter(); as character) {
+    <div class="character-details">
+      <div class="details-layout">
+        <div class="image-column">
+          @if (character.image) {
+            <img [src]="character.image" [alt]="character.name" class="character-image" />
+          }
+        </div>
+        <div class="data-column">
+          <h2 class="details-title">{{ character.name }}</h2>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Height</span>
+              <span class="detail-value">{{ character.height }} m</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Mass</span>
+              <span class="detail-value">{{ character.mass }} kg</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Hair Color</span>
+              <span class="detail-value">{{ character.hairColor }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Skin Color</span>
+              <span class="detail-value">{{ character.skinColor }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Eye Color</span>
+              <span class="detail-value">{{ character.eyeColor }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Born</span>
+              <span class="detail-value">{{ character.born ?? character.birthYear ?? 'N/A' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Gender</span>
+              <span class="detail-value">{{ character.gender }}</span>
+            </div>
+            @if (character.species) {
+              <div class="detail-item">
+                <span class="detail-label">Species</span>
+                <span class="detail-value">{{ character.species }}</span>
+              </div>
+            }
+            <div class="detail-item">
+              <span class="detail-label">Homeworld</span>
+              <span class="detail-value">{{ character.homeworld }}</span>
+            </div>
+          </div>
+          @if (character.affiliations && character.affiliations.length > 0) {
+            <div class="affiliations-section">
+              <h3 class="section-title">Affiliations</h3>
+              <p class="affiliations-count">{{ character.affiliations.length }} affiliation(s)</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-details">
+      <p>Select a character to view details</p>
+    </div>
+  }
+</main>
+
